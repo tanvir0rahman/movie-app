@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { BsMoonStarsFill } from "react-icons/bs";
-import { AiOutlineMenu } from "react-icons/ai";
+import { AiOutlineMenu, AiOutlineHeart } from "react-icons/ai";
 import { FiSun } from "react-icons/fi";
 import throttle from "lodash.throttle";
 
@@ -11,6 +11,7 @@ import HeaderNavItem from "./HeaderNavItem";
 
 import { useGlobalContext } from "@/context/globalContext";
 import { useTheme } from "@/context/themeContext";
+import { useWatchlist } from "@/context/watchlistContext";
 import { maxWidth, textColor } from "@/styles";
 import { navLinks } from "@/constants";
 import { THROTTLE_DELAY } from "@/utils/config";
@@ -19,6 +20,7 @@ import { cn } from "@/utils/helper";
 const Header = () => {
   const { openMenu, theme, showThemeOptions } = useTheme();
   const { setShowSidebar } = useGlobalContext();
+  const { items: watchlistItems } = useWatchlist();
 
   const [isActive, setIsActive] = useState<boolean>(false);
   const [isNotFoundPage, setIsNotFoundPage] = useState<boolean>(false);
@@ -91,6 +93,25 @@ const Header = () => {
               );
             })}
           </ul>
+
+          {/* Watchlist Icon with Badge */}
+          <Link
+            to="/watchlist"
+            className={cn(
+              `relative flex items-center justify-center transition-all duration-100 hover:scale-110`,
+              isNotFoundPage || isActive
+                ? ` ${textColor} dark:hover:text-secColor hover:text-black `
+                : ` dark:hover:text-secColor text-gray-300 `
+            )}
+            aria-label="Watchlist"
+          >
+            <AiOutlineHeart className="text-lg" />
+            {watchlistItems.length > 0 && (
+              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1">
+                {watchlistItems.length > 99 ? "99+" : watchlistItems.length}
+              </span>
+            )}
+          </Link>
 
           <div className="button relative">
             <button

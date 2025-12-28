@@ -32,3 +32,19 @@ export const getTheme = () => {
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
+
+// Watchlist localStorage helpers
+const WATCHLIST_KEY = 'tmovies_watchlist';
+
+export const getWatchlist = (): import('@/types').IWatchlistItem[] => {
+  try {
+    const data = localStorage.getItem(WATCHLIST_KEY);
+    return data ? JSON.parse(data) : [];
+  } catch {
+    return [];
+  }
+};
+
+export const saveWatchlist = (items: import('@/types').IWatchlistItem[]): void => {
+  localStorage.setItem(WATCHLIST_KEY, JSON.stringify(items));
+};
